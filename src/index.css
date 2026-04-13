@@ -1,0 +1,91 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: #213547;
+  background-color: #f7f9fc;
+
+  --sidebar-bg: #ffffff;
+  --header-bg: #ffffff;
+  --border-color: #eaedf2;
+  --hover-bg: #f0f3f6;
+  --text-main: #1a1a1a;
+  --text-muted: #666666;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #ef4444;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #e2e8f0;
+    background-color: #0f172a;
+    --sidebar-bg: #1e293b;
+    --header-bg: #1e293b;
+    --border-color: #334155;
+    --hover-bg: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --danger: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  display: flex;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+button {
+  border: 1px solid transparent;
+  padding: 0.5em 1em;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button.danger {
+  background-color: var(--danger);
+}
+
+input[type="text"], input[type="password"] {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--header-bg);
+  color: var(--text-main);
+  outline: none;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+  border-color: var(--primary);
+}
