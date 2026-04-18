@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600;700;800&display=swap');
+
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #e8edf7;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(29, 78, 216, 0.22), transparent 42%),
+    radial-gradient(circle at 80% 5%, rgba(56, 189, 248, 0.18), transparent 36%),
+    linear-gradient(145deg, #08122a 0%, #071633 45%, #03112d 100%);
+}
+
+.landing-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid rgba(141, 185, 255, 0.2);
+  backdrop-filter: blur(6px);
+  background: rgba(5, 15, 38, 0.72);
+}
+
+.landing-nav {
+  width: min(1180px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+}
+
+.brand-wrap {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.brand-wrap h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.65rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-icon {
+  color: #3d8dff;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.nav-btn {
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.ghost-btn {
+  background: transparent;
+  color: #d8e6ff;
+  border: 1px solid rgba(133, 176, 255, 0.3);
+}
+
+.ghost-btn:hover {
+  background: rgba(82, 124, 209, 0.2);
+}
+
+.solid-btn {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #4f92ff 0%, #2e6ff0 100%);
+  box-shadow: 0 8px 20px rgba(47, 113, 242, 0.35);
+}
+
+.solid-btn:hover {
+  filter: brightness(1.05);
+}
+
+.landing-main {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(3rem, 6vw, 4.8rem) 1.2rem 3rem;
+}
+
+.hero-content {
+  width: min(900px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: hero-rise 700ms ease-out;
+}
+
+.hero-content h1 {
+  margin: 0;
+  color: #f1f6ff;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  font-size: clamp(2.15rem, 5.6vw, 4.35rem);
+  letter-spacing: -0.02em;
+}
+
+.hero-content h1 span {
+  color: #4d9bff;
+}
+
+.hero-content p {
+  margin: 1.5rem 0 0;
+  max-width: 710px;
+  color: #b8c8e6;
+  font-size: clamp(1.05rem, 2.1vw, 1.36rem);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  margin-top: 2.2rem;
+}
+
+.hero-cta {
+  padding: 0.95rem 2.4rem;
+  font-size: 1.04rem;
+  border-radius: 12px;
+  border: 1px solid rgba(109, 166, 255, 0.25);
+  background: linear-gradient(135deg, #509cff 0%, #3979f3 70%);
+  box-shadow: 0 12px 28px rgba(45, 109, 234, 0.36);
+}
+
+.hero-cta:hover {
+  transform: translateY(-1px);
+}
+
+.features-section {
+  width: min(1040px, 100%);
+  margin-top: clamp(3.2rem, 8vw, 5rem);
+}
+
+.features-section h2 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.68rem, 3.5vw, 2.35rem);
+  color: #f3f7ff;
+  font-family: 'Manrope', sans-serif;
+}
+
+.feature-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.15rem;
+}
+
+.feature-card {
+  padding: 1.45rem;
+  border-radius: 14px;
+  border: 1px solid rgba(141, 185, 255, 0.2);
+  background: linear-gradient(160deg, rgba(15, 31, 67, 0.92), rgba(11, 29, 62, 0.75));
+  box-shadow: 0 12px 24px rgba(1, 8, 23, 0.35);
+  animation: card-fade 700ms ease-out;
+}
+
+.feature-icon {
+  color: #4d9bff;
+}
+
+.feature-card h3 {
+  margin: 0.9rem 0 0.5rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.38rem;
+  color: #f3f8ff;
+}
+
+.feature-card p {
+  margin: 0;
+  color: #b7c7e7;
+  line-height: 1.62;
+}
+
+.landing-footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 1.25rem 1rem 1.8rem;
+  color: #a8bddf;
+  border-top: 1px solid rgba(141, 185, 255, 0.12);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .landing-nav {
+    padding: 0.9rem 0.9rem;
+  }
+
+  .brand-wrap h2 {
+    font-size: 1.34rem;
+  }
+
+  .nav-actions {
+    gap: 0.45rem;
+  }
+
+  .nav-btn {
+    padding: 0.48rem 0.7rem;
+    font-size: 0.84rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

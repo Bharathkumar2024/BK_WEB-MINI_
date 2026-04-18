@@ -1,43 +1,15 @@
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: #213547;
-  background-color: #f7f9fc;
-
-  --sidebar-bg: #ffffff;
-  --header-bg: #ffffff;
-  --border-color: #eaedf2;
-  --hover-bg: #f0f3f6;
-  --text-main: #1a1a1a;
-  --text-muted: #666666;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --danger: #ef4444;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #e2e8f0;
-    background-color: #0f172a;
-    --sidebar-bg: #1e293b;
-    --header-bg: #1e293b;
-    --border-color: #334155;
-    --hover-bg: #334155;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --primary: #3b82f6;
-    --primary-hover: #60a5fa;
-    --danger: #f87171;
-  }
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #111827;
+  background-color: #f5f6f8;
 }
 
 body {
@@ -54,38 +26,39 @@ body {
 
 a {
   text-decoration: none;
-  color: var(--primary);
+  color: #3b6cf6;
 }
 
 button {
-  border: 1px solid transparent;
-  padding: 0.5em 1em;
-  font-size: 0.9rem;
+  padding: 0.45em 0.9em;
+  font-size: 0.875rem;
   font-weight: 500;
   font-family: inherit;
-  background-color: var(--primary);
+  background-color: #3b6cf6;
   color: white;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  transition: background 0.12s;
 }
 
 button:hover {
-  background-color: var(--primary-hover);
+  background-color: #2855e0;
 }
 
-button.danger {
-  background-color: var(--danger);
-}
-
-input[type="text"], input[type="password"] {
-  padding: 0.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background: var(--header-bg);
-  color: var(--text-main);
+input[type="text"],
+input[type="password"] {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  background: white;
+  color: #111827;
   outline: none;
+  font-family: inherit;
+  font-size: 0.875rem;
 }
 
-input[type="text"]:focus, input[type="password"]:focus {
-  border-color: var(--primary);
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #3b6cf6;
 }

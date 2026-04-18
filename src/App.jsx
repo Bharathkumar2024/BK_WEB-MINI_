@@ -6,6 +6,10 @@ import Landing from './pages/Landing';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Recent from './pages/Recent';
+import Favorites from './pages/Favorites';
+import Offline from './pages/Offline';
+import Media from './pages/Media';
+import Trash from './pages/Trash';
 import Settings from './pages/Settings';
 import './App.css';
 
@@ -16,7 +20,6 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
-// Route wrapper that redirects authenticated users to the dashboard early instead of landing
 const PublicRoute = ({ children }) => {
   const { user, loading } = useAuth();
   if (loading) return null;
@@ -35,6 +38,10 @@ function App() {
             <Route path="/dashboard" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
               <Route index element={<Home />} />
               <Route path="recent" element={<Recent />} />
+              <Route path="favorites" element={<Favorites />} />
+              <Route path="offline" element={<Offline />} />
+              <Route path="media" element={<Media />} />
+              <Route path="trash" element={<Trash />} />
               <Route path="settings" element={<Settings />} />
             </Route>
             <Route path="*" element={<Navigate to="/" />} />
