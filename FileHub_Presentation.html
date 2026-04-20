@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Hub – Project Presentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --accent: #06b6d4;
+      --accent2: #8b5cf6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ── PRINT RESET ── */
+    @media print {
+      body { background: white; }
+      .slide { page-break-after: always; page-break-inside: avoid; }
+      .slide:last-child { page-break-after: auto; }
+      .no-print { display: none !important; }
+      @page { margin: 0; size: A4 landscape; }
+    }
+
+    /* ── CONTROLS ── */
+    .controls {
+      position: fixed; top: 20px; right: 20px; z-index: 999;
+      display: flex; gap: 10px;
+    }
+    .controls button {
+      background: var(--primary); color: white;
+      border: none; border-radius: 10px; padding: 10px 20px;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 15px rgba(79,70,229,.35);
+      transition: all .2s;
+    }
+    .controls button:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    /* ── PAGE (SLIDE) CONTAINER ── */
+    .slide {
+      width: 297mm;
+      min-height: 210mm;
+      margin: 30px auto;
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.12);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ── SLIDE HEADER BAR ── */
+    .slide-header {
+      padding: 28px 48px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .slide-number {
+      font-size: 12px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; opacity: .5;
+    }
+    .slide-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 99px;
+    }
+
+    /* ── SLIDE BODY ── */
+    .slide-body { padding: 0 48px 40px; flex: 1; }
+
+    /* ── TITLE SLIDE ── */
+    .title-slide {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #312e81 100%);
+      color: white; min-height: 210mm;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; flex-direction: column; gap: 0;
+      position: relative; overflow: hidden;
+    }
+    .title-slide::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(99,102,241,.25) 0%, transparent 60%),
+                  radial-gradient(circle at 75% 20%, rgba(139,92,246,.2) 0%, transparent 50%),
+                  radial-gradient(circle at 60% 80%, rgba(6,182,212,.15) 0%, transparent 50%);
+    }
+    .title-slide .logo-ring {
+      width: 90px; height: 90px; border-radius: 22px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px; font-size: 42px;
+      box-shadow: 0 20px 50px rgba(99,102,241,.5);
+      position: relative; z-index: 1;
+    }
+    .title-slide h1 {
+      font-size: 56px; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; position: relative; z-index: 1;
+      line-height: 1.1;
+    }
+    .title-slide .subtitle {
+      font-size: 18px; font-weight: 400; color: rgba(255,255,255,.65);
+      margin-top: 14px; letter-spacing: .5px; position: relative; z-index: 1;
+    }
+    .title-slide .meta {
+      margin-top: 40px; display: flex; gap: 40px; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .title-slide .meta-item {
+      text-align: center;
+    }
+    .title-slide .meta-item span {
+      display: block; font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 6px;
+    }
+    .title-slide .meta-item strong {
+      font-size: 16px; font-weight: 700; color: rgba(255,255,255,.9);
+    }
+    .title-slide .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      border-radius: 99px; margin: 24px auto;
+      position: relative; z-index: 1;
+    }
+
+    /* ── SECTION HEADING ── */
+    .section-title {
+      font-size: 28px; font-weight: 800; color: var(--text);
+      margin-bottom: 6px; line-height: 1.2;
+    }
+    .section-subtitle {
+      font-size: 14px; color: var(--muted); margin-bottom: 30px;
+      font-weight: 400;
+    }
+    .accent-bar {
+      width: 50px; height: 4px; border-radius: 99px;
+      margin-bottom: 20px;
+    }
+
+    /* ── GRADIENT HEADER SLIDES ── */
+    .grad-header {
+      padding: 32px 48px;
+      color: white; position: relative; overflow: hidden;
+    }
+    .grad-header::after {
+      content: attr(data-icon);
+      position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+      font-size: 80px; opacity: .12;
+    }
+    .grad-header .label {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      font-weight: 700; margin-bottom: 8px; opacity: .75;
+    }
+    .grad-header h2 { font-size: 30px; font-weight: 800; }
+    .grad-header p { font-size: 14px; margin-top: 6px; opacity: .8; font-weight: 400; }
+
+    /* ── POINT CARDS ── */
+    .points-grid { display: grid; gap: 18px; }
+    .points-grid.col2 { grid-template-columns: 1fr 1fr; }
+    .points-grid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .point-card {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 20px 22px;
+      transition: box-shadow .2s;
+    }
+    .point-card .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 14px;
+    }
+    .point-card h4 {
+      font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 8px;
+    }
+    .point-card p, .point-card li {
+      font-size: 12.5px; color: var(--muted); line-height: 1.65;
+    }
+    .point-card ul { padding-left: 16px; }
+    .point-card li { margin-bottom: 4px; }
+
+    /* ── BULLET LIST ── */
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .bullet-list li {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--bg); border-radius: 10px; padding: 14px 18px;
+      border: 1px solid var(--border);
+    }
+    .bullet-list .dot {
+      width: 28px; height: 28px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0; margin-top: 1px;
+    }
+    .bullet-list .li-content strong {
+      display: block; font-size: 13px; font-weight: 700; margin-bottom: 3px;
+    }
+    .bullet-list .li-content span { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* ── TECH BADGE ── */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tech-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px 18px;
+    }
+    .tech-badge .t-icon { font-size: 24px; }
+    .tech-badge strong { font-size: 13px; font-weight: 700; display: block; }
+    .tech-badge span { font-size: 11px; color: var(--muted); }
+
+    /* ── FEATURE ROW ── */
+    .feature-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 20px; margin-bottom: 12px;
+    }
+    .feature-row .f-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .feature-row h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .feature-row p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    /* ── TABLE ── */
+    .info-table {
+      width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .info-table th {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 14px 18px; text-align: left;
+    }
+    .info-table td {
+      padding: 13px 18px; font-size: 13px; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .info-table tr:last-child td { border-bottom: none; }
+    .info-table tr:nth-child(even) td { background: #f8fafc; }
+    .info-table tdstrong { font-weight: 700; }
+
+    /* ── ARCH DIAGRAM ── */
+    .arch-box {
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+    }
+    .arch-layer {
+      width: 100%; max-width: 550px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 14px 24px;
+      text-align: center; position: relative;
+    }
+    .arch-layer .layer-label {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      font-weight: 700; color: var(--muted); margin-bottom: 6px;
+    }
+    .arch-layer .layer-items {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .arch-layer .layer-item {
+      font-size: 12px; font-weight: 600; padding: 5px 12px;
+      border-radius: 99px; background: white; border: 1px solid var(--border);
+    }
+    .arch-arrow {
+      font-size: 22px; color: var(--muted); padding: 4px 0;
+    }
+
+    /* ── SCOPE TABLE ── */
+    .scope-row { display: flex; gap: 16px; }
+    .scope-col {
+      flex: 1; background: var(--bg); border-radius: 14px;
+      border: 1.5px solid var(--border); padding: 20px 22px;
+    }
+    .scope-col h4 {
+      font-size: 13px; font-weight: 800; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .scope-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .scope-col ul li {
+      font-size: 12px; color: var(--muted); padding-left: 16px;
+      position: relative; line-height: 1.55;
+    }
+    .scope-col ul li::before {
+      content: '▸'; position: absolute; left: 0; font-size: 10px;
+    }
+
+    /* ── CONCLUSION SLIDE ── */
+    .conclusion-slide {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      min-height: 210mm; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      text-align: center; color: white; padding: 60px;
+    }
+    .conclusion-slide::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(99,102,241,.2) 0%, transparent 65%);
+    }
+    .conclusion-slide h2 { font-size: 40px; font-weight: 900; position: relative; z-index: 1; }
+    .conclusion-slide p { font-size: 16px; color: rgba(255,255,255,.65); max-width: 500px; margin: 18px auto 0; position: relative; z-index: 1; line-height: 1.7; }
+    .conclusion-slide .stats-row {
+      display: flex; gap: 40px; margin-top: 44px; position: relative; z-index: 1;
+    }
+    .conclusion-slide .stat-box {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; padding: 22px 30px; text-align: center;
+    }
+    .conclusion-slide .stat-num { font-size: 36px; font-weight: 900; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .conclusion-slide .stat-lbl { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 4px; letter-spacing: 1px; }
+
+    /* ── COLOR HELPERS ── */
+    .bg-indigo  { background: linear-gradient(135deg,#4f46e5,#6366f1); }
+    .bg-purple  { background: linear-gradient(135deg,#7c3aed,#a855f7); }
+    .bg-cyan    { background: linear-gradient(135deg,#0891b2,#06b6d4); }
+    .bg-emerald { background: linear-gradient(135deg,#047857,#10b981); }
+    .bg-amber   { background: linear-gradient(135deg,#b45309,#f59e0b); }
+    .bg-rose    { background: linear-gradient(135deg,#be123c,#f43f5e); }
+
+    .icon-indigo  { background:#eef2ff; }
+    .icon-purple  { background:#f5f3ff; }
+    .icon-cyan    { background:#ecfeff; }
+    .icon-emerald { background:#ecfdf5; }
+    .icon-amber   { background:#fffbeb; }
+    .icon-rose    { background:#fff1f2; }
+
+    .tag-indigo  { background:#eef2ff; color:#4f46e5; }
+    .tag-purple  { background:#f5f3ff; color:#7c3aed; }
+    .tag-cyan    { background:#ecfeff; color:#0891b2; }
+    .tag-emerald { background:#ecfdf5; color:#059669; }
+    .tag-amber   { background:#fffbeb; color:#d97706; }
+
+    .bar-indigo  { background: linear-gradient(90deg,#4f46e5,#6366f1); }
+    .bar-purple  { background: linear-gradient(90deg,#7c3aed,#a855f7); }
+    .bar-cyan    { background: linear-gradient(90deg,#0891b2,#06b6d4); }
+    .bar-emerald { background: linear-gradient(90deg,#047857,#10b981); }
+    .bar-amber   { background: linear-gradient(90deg,#b45309,#f59e0b); }
+
+    @media print {
+      .slide { margin: 0; border-radius: 0; box-shadow: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CONTROLS -->
+<div class="controls no-print">
+  <button onclick="window.print()">🖨 Print / Save as PDF</button>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 1 — TITLE
+════════════════════════════════════════════════════ -->
+<div class="slide title-slide">
+  <div class="logo-ring">🗂</div>
+  <h1>File Hub</h1>
+  <p class="subtitle">A Full-Stack Intelligent File Management Web Application</p>
+  <div class="divider"></div>
+  <div class="meta">
+    <div class="meta-item">
+      <span>Project Type</span>
+      <strong>Web Application</strong>
+    </div>
+    <div class="meta-item">
+      <span>Category</span>
+      <strong>Full-Stack Development</strong>
+    </div>
+    <div class="meta-item">
+      <span>Academic Year</span>
+      <strong>2025 – 2026</strong>
+    </div>
+    <div class="meta-item">
+      <span>Domain</span>
+      <strong>Cloud File Management</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 2 — TABLE OF CONTENTS
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-indigo" data-icon="📋">
+    <div class="label">Overview</div>
+    <h2>Table of Contents</h2>
+    <p>Structured walkthrough of the File Hub project documentation</p>
+  </div>
+  <div class="slide-body" style="padding-top:30px;">
+    <div class="points-grid col2">
+      <div class="point-card">
+        <div class="card-icon icon-indigo">🎯</div>
+        <h4>01 · Abstract</h4>
+        <p>High-level overview of the File Hub project and its purpose in modern web-based file management.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-rose">⚠️</div>
+        <h4>02 · Problem Statement</h4>
+        <p>Identifying the core challenges in traditional file management systems that motivated this project.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-purple">🏹</div>
+        <h4>03 · Objectives</h4>
+        <p>Clear measurable goals defining what the project aims to achieve for its users.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-cyan">🔭</div>
+        <h4>04 · Scope</h4>
+        <p>Boundaries of the project – what is included, excluded, and future possibilities.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-emerald">🖥</div>
+        <h4>05 · Hardware Requirements</h4>
+        <p>Minimum and recommended hardware specifications for hosting and accessing File Hub.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-amber">⚙️</div>
+        <h4>06 · Software Components</h4>
+        <p>Complete list of frontend, backend, database, and development tools used in the stack.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 3 — ABSTRACT
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-purple" data-icon="📝">
+    <div class="label">Slide 01</div>
+    <h2>Abstract</h2>
+    <p>Project overview and significance</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;">
+    <div style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-radius:14px;padding:22px 28px;margin-bottom:24px;border-left:5px solid #7c3aed;">
+      <p style="font-size:13.5px;line-height:1.8;color:#3730a3;font-weight:500;">
+        <strong>File Hub</strong> is a full-stack, browser-based intelligent file management platform built using React 19, Node.js / Express, and MongoDB. It enables authenticated users to securely upload, organise, search, and manage digital files from any device with a web browser — eliminating the need for native desktop software or expensive cloud subscriptions.
+      </p>
+    </div>
+    <div class="points-grid col3">
+      <div class="point-card">
+        <div class="card-icon icon-indigo">🔐</div>
+        <h4>Secure Authentication</h4>
+        <p>JWT-token-based login system with bcrypt password hashing ensures only verified users access their private storage space.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-purple">🤖</div>
+        <h4>AI-Powered Workspace</h4>
+        <p>An intelligent chat interface allows users to query, summarize, and analyze files using natural-language prompts.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-cyan">🛡️</div>
+        <h4>Quantum Vault</h4>
+        <p>A PIN-protected encrypted storage area with AES-256 bit security for storing sensitive and confidential documents.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-emerald">📊</div>
+        <h4>Insights &amp; Analytics</h4>
+        <p>Visual dashboards showing storage usage, file type distribution, upload trends, and activity logs.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-amber">📡</div>
+        <h4>Transfer Hub</h4>
+        <p>Cross-device data transfer via QR codes and shareable links, enabling frictionless file sharing.</p>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-rose">🗑️</div>
+        <h4>Smart Trash System</h4>
+        <p>Soft-delete mechanism with restore functionality, preventing accidental permanent data loss.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 4 — PROBLEM STATEMENT
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-rose" data-icon="⚠️">
+    <div class="label">Slide 02</div>
+    <h2>Problem Statement</h2>
+    <p>Challenges in existing file management systems that inspired this project</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;">
+    <ul class="bullet-list">
+      <li>
+        <div class="dot icon-rose" style="color:#be123c;font-size:18px;">🗂</div>
+        <div class="li-content">
+          <strong>Fragmented File Storage Across Multiple Platforms</strong>
+          <span>Users rely on several disconnected services (USB drives, email attachments, Google Drive, Dropbox) to store and share files, leading to duplication, version conflicts, and loss of data coherence. There is no single unified interface to manage all files securely.</span>
+        </div>
+      </li>
+      <li>
+        <div class="dot icon-amber" style="font-size:18px;">🔓</div>
+        <div class="li-content">
+          <strong>Lack of Adequate Security for Sensitive Files</strong>
+          <span>Conventional cloud drives offer basic password protection but no dedicated encrypted vault for highly confidential files such as financial statements, identity proofs, and private credentials. A data breach on such platforms exposes all user data equally.</span>
+        </div>
+      </li>
+      <li>
+        <div class="dot icon-purple" style="font-size:18px;">📉</div>
+        <div class="li-content">
+          <strong>No Intelligent File Discovery or Analysis Tools</strong>
+          <span>Finding specific files requires manual browsing through hierarchies or depends on exact filename searches. Users lack intelligent tools to summarize document contents, identify duplicates, or analyze storage distribution without third-party software.</span>
+        </div>
+      </li>
+      <li>
+        <div class="dot icon-cyan" style="font-size:18px;">📱</div>
+        <div class="li-content">
+          <strong>Poor Cross-Device Transfer Experience</strong>
+          <span>Moving files between desktop and mobile devices typically requires USB cables, third-party apps, or email. There is no native browser-based mechanism for instant QR-code-based or link-based file transfer across devices on the same or different networks.</span>
+        </div>
+      </li>
+      <li>
+        <div class="dot icon-emerald" style="font-size:18px;">📊</div>
+        <div class="li-content">
+          <strong>Absence of Usage Analytics and Storage Insights</strong>
+          <span>Existing tools rarely provide users with visual analytics on their own storage behaviour — such as file type breakdown, upload frequency trends, total storage consumed per category, or most-accessed file statistics — limiting informed storage management.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 5 — OBJECTIVES
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-indigo" data-icon="🏹">
+    <div class="label">Slide 03</div>
+    <h2>Objectives of the Project</h2>
+    <p>Measurable goals the File Hub system is designed to achieve</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;">
+    <div class="points-grid col2">
+      <div class="point-card">
+        <div class="card-icon icon-indigo">🎯</div>
+        <h4>1. Build a Unified, Secure File Management Platform</h4>
+        <ul>
+          <li>Develop a browser-accessible application where users can upload, organise, rename, favourite, and delete files through an intuitive UI.</li>
+          <li>Implement nested folder structures to mirror a real desktop file system experience.</li>
+          <li>Support all common file types: documents, images, videos, and archives up to <strong>500 MB per file</strong>.</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-purple">🔑</div>
+        <h4>2. Implement Robust User Authentication &amp; Authorization</h4>
+        <ul>
+          <li>Provide secure user registration and login using <strong>JWT tokens</strong> and <strong>bcrypt</strong> password hashing.</li>
+          <li>Enforce route-level protection so each user can only access their own file space.</li>
+          <li>Automatically redirect unauthenticated users to the login screen.</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-cyan">🛡️</div>
+        <h4>3. Provide an Encrypted Secure Storage Vault</h4>
+        <ul>
+          <li>Create a PIN-gated encrypted vault section for sensitive files.</li>
+          <li>Store vault files with <strong>AES-256-bit</strong> encryption metadata.</li>
+          <li>Display biometric-enabled security indicators and clear visual distinction from regular storage.</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-emerald">📊</div>
+        <h4>4. Deliver Meaningful Insights &amp; Storage Analytics</h4>
+        <ul>
+          <li>Visualize total storage used vs. available limit (5 GB per user by default).</li>
+          <li>Break down storage usage by file category (images, documents, videos, others).</li>
+          <li>Track upload frequency, recent activity, and file-type distribution through charts.</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-amber">🤖</div>
+        <h4>5. Integrate an AI-Powered File Assistant</h4>
+        <ul>
+          <li>Build an intelligent chat interface that understands natural-language queries.</li>
+          <li>Enable context-aware responses about total file count, latest upload, and document summaries.</li>
+          <li>Show typing animations and quick-prompt suggestions for an engaging user experience.</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-rose">📡</div>
+        <h4>6. Enable Cross-Device File Transfer via QR &amp; Links</h4>
+        <ul>
+          <li>Generate unique QR codes and shareable download links for any selected file.</li>
+          <li>Allow Sender and Receiver device pairing for one-click cross-device transfers.</li>
+          <li>Display real-time transfer progress and confirmation status.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 6 — SCOPE
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-cyan" data-icon="🔭">
+    <div class="label">Slide 04</div>
+    <h2>Scope of the Project</h2>
+    <p>What is covered, what is excluded, and future enhancement roadmap</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;">
+    <div class="scope-row">
+      <div class="scope-col" style="border-color:#10b981;">
+        <h4><span style="font-size:18px;">✅</span> IN SCOPE <span style="font-size:11px;font-weight:400;color:#10b981;">(Implemented)</span></h4>
+        <ul>
+          <li>User registration, JWT login, and protected route navigation</li>
+          <li>Upload files (up to 500 MB each) and create nested folder structures</li>
+          <li>Full CRUD: rename, move, soft-delete (trash), restore, and permanently delete files</li>
+          <li>Favorite marking and dedicated Favorites view</li>
+          <li>Offline enable toggle and dedicated Offline Files view</li>
+          <li>Media Gallery with separate Photo and Video tabs</li>
+          <li>Trash with 30-day auto-expiry simulation and permanent delete</li>
+          <li>Quantum Vault (PIN-protected encrypted file store)</li>
+          <li>Insights Lab with storage usage charts and distribution analytics</li>
+          <li>AI Workspace with contextual file query and typing simulation</li>
+          <li>Transfer Hub with QR-code and shareable link generation</li>
+          <li>Responsive layout for desktop and tablet devices</li>
+          <li>Settings panel with profile, theme, and notification preferences</li>
+          <li>Landing page with sign-up CTA and feature highlights</li>
+          <li>Real-time upload progress toast notifications</li>
+        </ul>
+      </div>
+      <div class="scope-col" style="border-color:#ef4444;">
+        <h4><span style="font-size:18px;">❌</span> OUT OF SCOPE <span style="font-size:11px;font-weight:400;color:#ef4444;">(Not Implemented)</span></h4>
+        <ul>
+          <li>Mobile native app (Android / iOS) — web-only</li>
+          <li>Real-time collaborative file editing (Google Docs-style)</li>
+          <li>Live production cloud hosting (AWS / Azure / GCP) — local deployment</li>
+          <li>Real AI / LLM API integration — simulated responses</li>
+          <li>End-to-end encryption of actual file bits on disk (vault uses metadata flags)</li>
+          <li>Team accounts, organisation workspaces, and role-based access</li>
+          <li>Third-party OAuth login (Google, GitHub)</li>
+          <li>Payment gateway for premium storage plans</li>
+          <li>Advanced admin panel and usage monitoring dashboard</li>
+        </ul>
+      </div>
+      <div class="scope-col" style="border-color:#6366f1;">
+        <h4><span style="font-size:18px;">🚀</span> FUTURE SCOPE <span style="font-size:11px;font-weight:400;color:#6366f1;">(Enhancements)</span></h4>
+        <ul>
+          <li>Integrate real LLM (OpenAI GPT-4) for genuine AI file analysis</li>
+          <li>Add WebRTC peer-to-peer file transfer for zero-server sharing</li>
+          <li>Deploy on cloud (AWS S3 + EC2) with CDN and global access</li>
+          <li>Introduce Google / GitHub OAuth for social login</li>
+          <li>Build native PWA (Progressive Web App) with offline-first caching</li>
+          <li>Implement end-to-end AES-256 encryption on actual stored files</li>
+          <li>Add multi-user workspace and role-based permissions</li>
+          <li>Introduce version history and file diff comparison tools</li>
+          <li>Email and SMS notification system for share events</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 7 — SYSTEM ARCHITECTURE
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-emerald" data-icon="🔧">
+    <div class="label">Slide 05</div>
+    <h2>System Architecture</h2>
+    <p>Three-tier client-server architecture with RESTful API layer</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;display:flex;gap:30px;">
+    <div style="flex:1;">
+      <div class="arch-box">
+        <div class="arch-layer" style="border-color:#6366f1;background:#eef2ff;">
+          <div class="layer-label" style="color:#4f46e5;">Presentation Tier (Client)</div>
+          <div class="layer-items">
+            <span class="layer-item" style="border-color:#6366f1;color:#4f46e5;">React 19</span>
+            <span class="layer-item" style="border-color:#6366f1;color:#4f46e5;">React Router v7</span>
+            <span class="layer-item" style="border-color:#6366f1;color:#4f46e5;">Lucide Icons</span>
+            <span class="layer-item" style="border-color:#6366f1;color:#4f46e5;">Vite 8 (Dev Server)</span>
+          </div>
+        </div>
+        <div class="arch-arrow">⬇</div>
+        <div class="arch-layer" style="border-color:#0891b2;background:#ecfeff;">
+          <div class="layer-label" style="color:#0891b2;">Application Tier (Server)</div>
+          <div class="layer-items">
+            <span class="layer-item" style="border-color:#0891b2;color:#0891b2;">Node.js 20</span>
+            <span class="layer-item" style="border-color:#0891b2;color:#0891b2;">Express 5</span>
+            <span class="layer-item" style="border-color:#0891b2;color:#0891b2;">Multer (Uploads)</span>
+            <span class="layer-item" style="border-color:#0891b2;color:#0891b2;">JWT Auth</span>
+            <span class="layer-item" style="border-color:#0891b2;color:#0891b2;">bcrypt</span>
+          </div>
+        </div>
+        <div class="arch-arrow">⬇</div>
+        <div class="arch-layer" style="border-color:#059669;background:#ecfdf5;">
+          <div class="layer-label" style="color:#059669;">Data Tier (Persistence)</div>
+          <div class="layer-items">
+            <span class="layer-item" style="border-color:#059669;color:#059669;">MongoDB 7</span>
+            <span class="layer-item" style="border-color:#059669;color:#059669;">Mongoose ODM</span>
+            <span class="layer-item" style="border-color:#059669;color:#059669;">Local File System</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1.4;">
+      <table class="info-table" style="font-size:12.5px;">
+        <thead>
+          <tr><th>API Endpoint</th><th>Method</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>/api/auth/register</td><td>POST</td><td>Create new user account</td></tr>
+          <tr><td>/api/auth/login</td><td>POST</td><td>Authenticate and issue JWT token</td></tr>
+          <tr><td>/api/files</td><td>GET</td><td>List files/folders in current directory</td></tr>
+          <tr><td>/api/files/upload</td><td>POST</td><td>Upload one or more files (up to 500 MB each)</td></tr>
+          <tr><td>/api/files/folder</td><td>POST</td><td>Create a new folder</td></tr>
+          <tr><td>/api/files/recent</td><td>GET</td><td>Fetch last 30 recently modified items</td></tr>
+          <tr><td>/api/files/favorites</td><td>GET</td><td>Retrieve all starred files</td></tr>
+          <tr><td>/api/files/trash</td><td>GET</td><td>Get all soft-deleted items</td></tr>
+          <tr><td>/api/files/storage</td><td>GET</td><td>Calculate total bytes used vs. 5 GB limit</td></tr>
+          <tr><td>/api/files/:id/favorite</td><td>PUT</td><td>Toggle favourite flag on an item</td></tr>
+          <tr><td>/api/files/:id/restore</td><td>PUT</td><td>Restore item from trash</td></tr>
+          <tr><td>/api/files/:id/permanent</td><td>DELETE</td><td>Permanently delete item and file from disk</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 8 — HARDWARE REQUIREMENTS
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-amber" data-icon="🖥">
+    <div class="label">Slide 06</div>
+    <h2>Hardware Requirements</h2>
+    <p>Minimum and recommended hardware specifications for server and client environments</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;">
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:20px;">File Hub follows a client-server model. Hardware requirements differ for the <strong>Server</strong> (hosting the Node.js backend and MongoDB) and the <strong>Client</strong> (any user device with a modern browser).</p>
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Minimum (Development)</th>
+          <th>Recommended (Production)</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Processor (Server)</strong></td>
+          <td>Dual-core CPU @ 1.6 GHz (x64)</td>
+          <td>Quad-core CPU @ 2.5 GHz or higher</td>
+          <td>Multi-core enables parallel API request handling in Node.js cluster mode</td>
+        </tr>
+        <tr>
+          <td><strong>RAM (Server)</strong></td>
+          <td>2 GB RAM</td>
+          <td>8 GB RAM or higher</td>
+          <td>MongoDB WiredTiger cache benefits greatly from ≥4 GB available RAM</td>
+        </tr>
+        <tr>
+          <td><strong>Storage (Server)</strong></td>
+          <td>10 GB HDD (for development)</td>
+          <td>500 GB SSD (NVMe preferred)</td>
+          <td>SSD greatly improves file upload/download and database read performance</td>
+        </tr>
+        <tr>
+          <td><strong>Network (Server)</strong></td>
+          <td>10 Mbps broadband</td>
+          <td>100 Mbps symmetric connection</td>
+          <td>High bandwidth essential for large file uploads (up to 500 MB per file)</td>
+        </tr>
+        <tr>
+          <td><strong>Processor (Client)</strong></td>
+          <td>Any modern dual-core CPU (2010+)</td>
+          <td>Quad-core CPU @ 2.0 GHz</td>
+          <td>React SPA rendering is lightweight; modern browser handles computation</td>
+        </tr>
+        <tr>
+          <td><strong>RAM (Client)</strong></td>
+          <td>2 GB RAM</td>
+          <td>4 GB RAM or higher</td>
+          <td>Required for smooth browser operation with multiple tabs open</td>
+        </tr>
+        <tr>
+          <td><strong>Display (Client)</strong></td>
+          <td>1024 × 768 resolution</td>
+          <td>1920 × 1080 Full HD or higher</td>
+          <td>Application is fully responsive; optimal at 1280px or wider viewports</td>
+        </tr>
+        <tr>
+          <td><strong>Network (Client)</strong></td>
+          <td>1 Mbps broadband / mobile data</td>
+          <td>10+ Mbps for efficient file uploads</td>
+          <td>QR-based Transfer Hub requires both devices on the same local/wide network</td>
+        </tr>
+        <tr>
+          <td><strong>Input Devices (Client)</strong></td>
+          <td>Keyboard &amp; Mouse</td>
+          <td>Keyboard, Mouse, Touchscreen</td>
+          <td>Drag-and-drop file upload works on touch-enabled devices</td>
+        </tr>
+        <tr>
+          <td><strong>Browser</strong></td>
+          <td>Chrome 90+, Firefox 88+, Edge 90+</td>
+          <td>Chrome 120+ / Edge 120+ (latest)</td>
+          <td>Safari 15+ supported; Internet Explorer NOT supported</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 9 — SOFTWARE COMPONENTS (FRONTEND)
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-indigo" data-icon="💻">
+    <div class="label">Slide 07</div>
+    <h2>Software Components — Frontend</h2>
+    <p>Client-side technology stack powering the File Hub user interface</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;">
+    <div class="points-grid col2">
+      <div class="point-card">
+        <div class="card-icon icon-cyan" style="font-size:28px;">⚛️</div>
+        <h4>React 19 — UI Library</h4>
+        <ul>
+          <li>Component-based architecture with functional components and Hooks</li>
+          <li>Used across 14 page components: Home, Login, Transfer, Vault, AIWorkspace, Insights, Media, Trash, etc.</li>
+          <li>State managed via <strong>useState</strong>, <strong>useEffect</strong>, <strong>useRef</strong>, and <strong>useContext</strong></li>
+          <li>Context API used via <strong>AuthContext</strong> and <strong>FileContext</strong> for global state sharing</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-indigo" style="font-size:28px;">🔗</div>
+        <h4>React Router DOM v7 — Navigation</h4>
+        <ul>
+          <li>Client-side single-page routing with <strong>BrowserRouter</strong>, <strong>Routes</strong>, and <strong>Route</strong></li>
+          <li>Nested routing: /dashboard wraps all protected feature pages</li>
+          <li><strong>ProtectedRoute</strong> HOC guards authenticated sections</li>
+          <li><strong>PublicRoute</strong> redirects logged-in users away from login page</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-purple" style="font-size:28px;">🎨</div>
+        <h4>Vanilla CSS + CSS Variables — Styling</h4>
+        <ul>
+          <li>Global design tokens via CSS custom properties (--primary, --border, --hover-bg, etc.)</li>
+          <li>Responsive layouts using CSS Grid and Flexbox</li>
+          <li>PageWrapper, Card, and Badge utility classes for consistency</li>
+          <li>Animate keyframes for bounce (typing indicator), fade-in transitions</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-emerald" style="font-size:28px;">🖌️</div>
+        <h4>Lucide React v1.8 — Icons</h4>
+        <ul>
+          <li>Pixel-perfect SVG icon library with 1000+ icons</li>
+          <li>Used throughout: Sidebar (icons per nav item), Header (search, bell), ItemCard (actions), Vault (Shield, Lock, Key)</li>
+          <li>Scales cleanly via <em>size</em> prop; no additional CSS overrides needed</li>
+          <li>Tree-shaken by Vite — only used icons bundled into production build</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-amber" style="font-size:28px;">⚡</div>
+        <h4>Vite 8 — Build Tool &amp; Dev Server</h4>
+        <ul>
+          <li>Lightning-fast HMR (Hot Module Replacement) during development</li>
+          <li>Native ES Module bundling for instant cold starts</li>
+          <li>Rollup-based production build outputs optimized static assets</li>
+          <li>Dev proxy configuration avoids CORS issues in local API calls to port 5000</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-rose" style="font-size:28px;">🌐</div>
+        <h4>Google Fonts (Inter) — Typography</h4>
+        <ul>
+          <li>Inter typeface loaded via Google Fonts CDN for clean, modern aesthetics</li>
+          <li>Weight range: 300 (light captions) → 800 (section titles) → 900 (hero heading)</li>
+          <li>Supports ligatures and variable font features for rendering quality</li>
+          <li>Applied globally via font-family on the body element</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 10 — SOFTWARE COMPONENTS (BACKEND)
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-emerald" data-icon="🛠">
+    <div class="label">Slide 08</div>
+    <h2>Software Components — Backend</h2>
+    <p>Server-side technology stack handling API logic, file storage, and data persistence</p>
+  </div>
+  <div class="slide-body" style="padding-top:28px;">
+    <div class="points-grid col2">
+      <div class="point-card">
+        <div class="card-icon icon-emerald" style="font-size:28px;">🟢</div>
+        <h4>Node.js 20 LTS — Runtime Environment</h4>
+        <ul>
+          <li>Non-blocking asynchronous I/O ideal for file-heavy operations</li>
+          <li>Uses CommonJS modules on the backend (type: "commonjs" in package.json)</li>
+          <li>Node's built-in <strong>fs</strong> and <strong>path</strong> modules handle disk file creation and deletion</li>
+          <li>Supports <strong>--watch</strong> flag for hot-reloading during development without nodemon</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-cyan" style="font-size:28px;">🚂</div>
+        <h4>Express 5 — Web Framework</h4>
+        <ul>
+          <li>Minimal, fast HTTP server framework for building RESTful APIs</li>
+          <li>Routes split across <strong>auth.js</strong> (register/login) and <strong>files.js</strong> (CRUD + uploads)</li>
+          <li>Middleware chain: CORS → JSON parser → Auth guard → Route handlers</li>
+          <li>Static file serving for /uploads directory providing direct file URL access</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-amber" style="font-size:28px;">📦</div>
+        <h4>Multer 2.1 — Multipart File Upload Handler</h4>
+        <ul>
+          <li>Handles <strong>multipart/form-data</strong> requests for binary file uploads</li>
+          <li>Configured with disk storage: files saved to /backend/uploads/ directory</li>
+          <li>Random filename generation: <em>timestamp + random + original extension</em></li>
+          <li>Enforces 500 MB per-file size limit with proper HTTP 413 error responses</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-purple" style="font-size:28px;">🔐</div>
+        <h4>JSON Web Token (JWT) — Authentication</h4>
+        <ul>
+          <li>Stateless authentication using signed tokens with configurable expiry</li>
+          <li>Middleware extracts <strong>Bearer {token}</strong> from Authorization header</li>
+          <li>Decoded payload provides <em>req.user.id</em> for all protected routes</li>
+          <li>Eliminates need for server-side session storage, enabling easy horizontal scaling</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-rose" style="font-size:28px;">🏗️</div>
+        <h4>Mongoose 9 — MongoDB ODM</h4>
+        <ul>
+          <li>Schema-based modeling: <strong>User Schema</strong> (email, passwordHash) and <strong>Item Schema</strong> (name, type, mimeType, size, parentId, owner, filePath, favorite, offlineSaved, deleted, deletedAt)</li>
+          <li>ObjectId references create relational links between User → Item → Parent Folder</li>
+          <li>timestamps option auto-adds createdAt and updatedAt fields</li>
+          <li>Query filtering: <em>deleted: {$ne: true}</em> hides trashed items from main views</li>
+        </ul>
+      </div>
+      <div class="point-card">
+        <div class="card-icon icon-indigo" style="font-size:28px;">🔒</div>
+        <h4>bcryptjs 3 — Password Security</h4>
+        <ul>
+          <li>Hashes user passwords using the industry-standard bcrypt algorithm with configurable cost factor</li>
+          <li>Prevents plaintext password storage — even if the database is compromised, passwords remain unreadable</li>
+          <li>Constant-time comparison prevents timing-based brute-force attacks</li>
+          <li>Used in <strong>auth.js</strong>: bcrypt.hash() on register, bcrypt.compare() on login</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 11 — DATABASE AND DEV TOOLS
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-purple" data-icon="🗄">
+    <div class="label">Slide 09</div>
+    <h2>Database &amp; Development Tools</h2>
+    <p>Database design, development environment, and auxiliary tooling</p>
+  </div>
+  <div class="slide-body" style="padding-top:24px;display:flex;gap:24px;">
+    <div style="flex:1.2;">
+      <div class="accent-bar bar-purple"></div>
+      <p class="section-subtitle" style="margin-bottom:16px;">Database — MongoDB 7 (NoSQL Document Store)</p>
+      <table class="info-table" style="margin-bottom:20px;">
+        <thead><tr><th>Collection</th><th>Key Fields</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>users</strong></td>
+            <td>_id, email, password, createdAt</td>
+            <td>Stores registered user credentials with bcrypt-hashed passwords</td>
+          </tr>
+          <tr>
+            <td><strong>items</strong></td>
+            <td>_id, name, type, mimeType, size, parentId, owner, filePath, favorite, offlineSaved, deleted, deletedAt, timestamps</td>
+            <td>Stores metadata for all files and folders; parentId enables nested folder structure; owner links to users collection</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feature-row">
+        <div class="f-icon icon-emerald">🍃</div>
+        <div>
+          <h4>Why MongoDB?</h4>
+          <p>Document-based storage perfectly maps to hierarchical file/folder structures. Schema flexibility allows adding new metadata fields (e.g., tags, sharing permissions) without database migrations. MongoDB Atlas or local mongod instance supported.</p>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div class="accent-bar bar-indigo"></div>
+      <p class="section-subtitle" style="margin-bottom:16px;">Development &amp; Deployment Tools</p>
+      <div class="tech-grid">
+        <div class="tech-badge">
+          <span class="t-icon">🟨</span>
+          <div><strong>JavaScript (ES2023)</strong><span>Primary language — client &amp; server</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">📦</span>
+          <div><strong>npm 10</strong><span>Package manager for Node.js dependencies</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">🌿</span>
+          <div><strong>Git &amp; GitHub</strong><span>Version control and remote repository hosting</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">🔵</span>
+          <div><strong>VS Code</strong><span>Primary code editor with ESLint extension</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">🧩</span>
+          <div><strong>ESLint 9</strong><span>Linting with react-hooks &amp; react-refresh plugins</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">🍃</span>
+          <div><strong>MongoDB Compass</strong><span>GUI for browsing collections &amp; debugging</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">🔶</span>
+          <div><strong>Postman</strong><span>API testing for all REST endpoints</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">⚙️</span>
+          <div><strong>dotenv 17</strong><span>Environment variable management (.env files)</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">🌐</span>
+          <div><strong>cors 2.8</strong><span>Cross-Origin Resource Sharing middleware</span></div>
+        </div>
+        <div class="tech-badge">
+          <span class="t-icon">🪟</span>
+          <div><strong>Windows 11 / PowerShell</strong><span>Development OS and terminal environment</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 12 — KEY FEATURES OVERVIEW
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);" data-icon="✨">
+    <div class="label">Slide 10</div>
+    <h2>Key Features Overview</h2>
+    <p>Ten major modules that make File Hub a premium, production-grade application</p>
+  </div>
+  <div class="slide-body" style="padding-top:24px;">
+    <div class="points-grid col2">
+      <div class="feature-row">
+        <div class="f-icon icon-indigo">📁</div>
+        <div>
+          <h4>Smart File Manager (Home Dashboard)</h4>
+          <p>Hierarchical folder navigation with breadcrumb trail. Upload multiple files simultaneously with drag-and-drop. Grid and list view toggle. File type icons auto-detected from MIME type. Inline rename and delete actions per item.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-rose">🕐</div>
+        <div>
+          <h4>Recent Files</h4>
+          <p>Displays the last 30 files modified across the entire workspace, sorted by latest update timestamp. Instantly resume work on recently accessed files without navigating through folders.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-amber">⭐</div>
+        <div>
+          <h4>Favorites</h4>
+          <p>One-click star/unstar any file or folder from the action menu. Dedicated Favorites page aggregates all marked items in one view for quick access to frequently used documents.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-cyan">📴</div>
+        <div>
+          <h4>Offline Access</h4>
+          <p>Mark files for offline availability; flagged files appear in the Offline section. Ensures critical documents remain accessible even when bandwidth is limited or unavailable.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-purple">🖼️</div>
+        <div>
+          <h4>Media Gallery</h4>
+          <p>Separate Photo and Video tabs filtered via MIME type. Visual grid layout for image previews. One-click download. Videos displayed with native HTML5 player for in-browser playback.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-rose">🗑️</div>
+        <div>
+          <h4>Trash &amp; Restore</h4>
+          <p>Soft-delete marks items as deleted without removing from DB. Trash view shows deleted items with deletion date. Restore returns item to original location. Permanent delete removes file from disk and DB record.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-emerald">📈</div>
+        <div>
+          <h4>Insights Lab</h4>
+          <p>Visual breakdown: total storage used vs. 5 GB limit progress bar, pie/breakdown chart by category (Images, Videos, Documents, Others), upload frequency timeline, and most-active file statistics.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-indigo">🛡️</div>
+        <div>
+          <h4>Quantum Vault</h4>
+          <p>PIN-protected (4-digit) secure vault section isolated from regular storage. Displays biometric-enabled and AES-256-bit indicators. Files shown in an encrypted metadata view with preview option after decryption.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-purple">🤖</div>
+        <div>
+          <h4>AI Workspace</h4>
+          <p>Natural-language chat interface for file queries ("How many files do I have?", "Summarize latest document"). Typing animation and quick-prompt shortcuts. Context-aware responses based on current file list state.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="f-icon icon-amber">📡</div>
+        <div>
+          <h4>Transfer Hub</h4>
+          <p>Generate QR codes for any selected file for instant mobile access. Shareable download links. Sender/Receiver pairing mode for two-device transfer sessions with progress tracking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 13 — DATA FLOW DIAGRAM
+════════════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="grad-header bg-cyan" data-icon="🔄">
+    <div class="label">Slide 11</div>
+    <h2>Data Flow &amp; Module Interaction</h2>
+    <p>How data flows between authentication, file operations, and the database</p>
+  </div>
+  <div class="slide-body" style="padding-top:24px;">
+    <div style="display:flex;gap:24px;">
+      <div style="flex:1;">
+        <div class="accent-bar bar-indigo"></div>
+        <p style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">Authentication Flow</p>
+        <ul class="bullet-list">
+          <li>
+            <div class="dot icon-indigo" style="font-size:14px;">1️⃣</div>
+            <div class="li-content">
+              <strong>User Registration</strong>
+              <span>User submits email + password → Express validates → bcrypt hashes password → saved to MongoDB users collection → JWT token issued and returned to client.</span>
+            </div>
+          </li>
+          <li>
+            <div class="dot icon-purple" style="font-size:14px;">2️⃣</div>
+            <div class="li-content">
+              <strong>Login &amp; Token Storage</strong>
+              <span>Login credentials sent → bcrypt.compare() verifies password → JWT signed with secret key → token stored in client state (AuthContext) → subsequent requests include token in Authorization header.</span>
+            </div>
+          </li>
+          <li>
+            <div class="dot icon-cyan" style="font-size:14px;">3️⃣</div>
+            <div class="li-content">
+              <strong>Protected Route Guard</strong>
+              <span>Every API call passes through auth middleware → token decoded → req.user.id extracted → all MongoDB queries filter by owner: req.user.id, ensuring complete data isolation between users.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div style="flex:1;">
+        <div class="accent-bar bar-emerald"></div>
+        <p style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">File Operation Flow</p>
+        <ul class="bullet-list">
+          <li>
+            <div class="dot icon-emerald" style="font-size:14px;">4️⃣</div>
+            <div class="li-content">
+              <strong>File Upload Pipeline</strong>
+              <span>Client selects file(s) → FormData constructed → POST /api/files/upload → Multer saves binary to /uploads/ with unique filename → Item document created in MongoDB with metadata → file list UI refreshes via FileContext refetch.</span>
+            </div>
+          </li>
+          <li>
+            <div class="dot icon-amber" style="font-size:14px;">5️⃣</div>
+            <div class="li-content">
+              <strong>Soft Delete &amp; Restore Flow</strong>
+              <span>Delete clicked → DELETE /:id API called → deleted: true and deletedAt: Date.now() set in MongoDB → file stays on disk → Trash page shows item → Restore clicked → PUT /:id/restore → deleted: false reset → item reappears in main view.</span>
+            </div>
+          </li>
+          <li>
+            <div class="dot icon-rose" style="font-size:14px;">6️⃣</div>
+            <div class="li-content">
+              <strong>Permanent Deletion Flow</strong>
+              <span>Permanent delete → DELETE /:id/permanent → fs.unlinkSync() removes physical file from disk → Item.deleteOne() removes MongoDB record → storage usage recalculated in Insights Lab next fetch.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 14 — CONCLUSION
+════════════════════════════════════════════════════ -->
+<div class="slide conclusion-slide">
+  <div style="font-size:52px;margin-bottom:20px;position:relative;z-index:1;">🗂</div>
+  <h2 style="background:linear-gradient(135deg,#fff 30%,#a5b4fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">File Hub — Conclusion</h2>
+  <p>File Hub successfully demonstrates a modern, full-stack approach to intelligent file management. By combining React's reactive UI, Node.js's efficient I/O, MongoDB's flexible schema, and thoughtful UX design, the project delivers a premium, feature-complete cloud file platform accessible from any web browser.</p>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num">14</div>
+      <div class="stat-lbl">Pages & Modules</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">12+</div>
+      <div class="stat-lbl">REST API Endpoints</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">500MB</div>
+      <div class="stat-lbl">Max File Upload</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">5GB</div>
+      <div class="stat-lbl">Storage Per User</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">7+</div>
+      <div class="stat-lbl">Tech Stack Layers</div>
+    </div>
+  </div>
+  <p style="margin-top:36px;font-size:13px;color:rgba(255,255,255,.35);position:relative;z-index:1;">
+    Developed with React 19 · Node.js 20 · Express 5 · MongoDB 7 · Vite 8
+  </p>
+</div>
+
+</body>
+</html>

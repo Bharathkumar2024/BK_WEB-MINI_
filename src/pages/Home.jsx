@@ -36,11 +36,11 @@ const Home = () => {
     { label: 'Files',     value: totalFiles,                         icon: <Files    size={18} color="#3b6cf6" />, iconBg: '#eff3ff' },
     { label: 'Folders',   value: totalFolders,                       icon: <Folder   size={18} color="#f59e0b" />, iconBg: '#fffbeb' },
     { label: 'Favorites', value: totalFavs,                          icon: <Star     size={18} color="#8b5cf6" />, iconBg: '#f5f3ff' },
-    { label: 'Used',      value: fmtBytes(storageUsage.totalBytes),  icon: <HardDrive size={18} color="#10b981" />, iconBg: '#ecfdf5' },
+    { label: 'Used',      value: fmtBytes(storageUsage?.totalBytes || 0),  icon: <HardDrive size={18} color="#10b981" />, iconBg: '#ecfdf5' },
   ];
 
-  const usedPct = storageUsage.limitBytes
-    ? Math.min((storageUsage.totalBytes / storageUsage.limitBytes) * 100, 100)
+  const usedPct = storageUsage?.limitBytes
+    ? Math.min(((storageUsage?.totalBytes || 0) / storageUsage.limitBytes) * 100, 100)
     : 0;
 
   return (
@@ -126,12 +126,12 @@ const Home = () => {
       </div>
 
       {/* Storage bar — only on root when there are files */}
-      {!currentFolder && storageUsage.totalBytes > 0 && (
+      {!currentFolder && (storageUsage?.totalBytes || 0) > 0 && (
         <div className="storage-bar-wrap">
           <div className="storage-bar-header">
             <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-main)' }}>Storage</span>
             <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              {fmtBytes(storageUsage.totalBytes)} of {fmtBytes(storageUsage.limitBytes)} used ({usedPct.toFixed(1)}%)
+              {fmtBytes(storageUsage?.totalBytes || 0)} of {fmtBytes(storageUsage?.limitBytes || 0)} used ({usedPct.toFixed(1)}%)
             </span>
           </div>
           <div className="storage-bar-track">

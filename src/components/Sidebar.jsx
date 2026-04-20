@@ -1,14 +1,18 @@
 import { NavLink } from 'react-router-dom';
-import { Home, Clock, Star, WifiOff, Image, Trash2, Settings, Folder, X, HardDrive } from 'lucide-react';
+import { Home, Clock, Star, WifiOff, Image, Trash2, Settings, Folder, X, HardDrive, BarChart3, ShieldCheck, Sparkles, Send } from 'lucide-react';
 import { useFiles } from '../context/FileContext';
 
 const navItems = [
-  { to: '/dashboard',           label: 'Home',      icon: Home,    end: true },
-  { to: '/dashboard/recent',    label: 'Recent',    icon: Clock           },
-  { to: '/dashboard/favorites', label: 'Favorites', icon: Star            },
-  { to: '/dashboard/offline',   label: 'Offline',   icon: WifiOff         },
-  { to: '/dashboard/media',     label: 'Media',     icon: Image           },
-  { to: '/dashboard/trash',     label: 'Trash',     icon: Trash2          },
+  { to: '/dashboard',           label: 'Home',           icon: Home,    end: true },
+  { to: '/dashboard/recent',    label: 'Recent',         icon: Clock           },
+  { to: '/dashboard/favorites', label: 'Favorites',      icon: Star            },
+  { to: '/dashboard/media',     label: 'Media',          icon: Image           },
+  { to: '/dashboard/insights',  label: 'Insights',       icon: BarChart3       },
+  { to: '/dashboard/vault',     label: 'Quantum Vault', icon: ShieldCheck     },
+  { to: '/dashboard/ai',         label: 'AI Workspace',   icon: Sparkles        },
+  { to: '/dashboard/transfer',   label: 'Transfer Hub',   icon: Send            },
+  { to: '/dashboard/offline',   label: 'Offline',        icon: WifiOff         },
+  { to: '/dashboard/trash',     label: 'Trash',          icon: Trash2          },
 ];
 
 const Sidebar = ({ isOpen, onClose }) => {
@@ -20,8 +24,8 @@ const Sidebar = ({ isOpen, onClose }) => {
     return (b / 1073741824).toFixed(2) + ' GB';
   };
 
-  const usedPct = storageUsage.limitBytes
-    ? Math.min((storageUsage.totalBytes / storageUsage.limitBytes) * 100, 100)
+  const usedPct = storageUsage?.limitBytes
+    ? Math.min(((storageUsage?.totalBytes || 0) / storageUsage.limitBytes) * 100, 100)
     : 0;
 
   return (
@@ -110,7 +114,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             <div style={{ width: `${usedPct}%`, height: '100%', background: 'var(--primary)', borderRadius: '99px' }} />
           </div>
           <p style={{ fontSize: '0.73rem', color: 'var(--text-light)' }}>
-            {fmtBytes(storageUsage.totalBytes)} of {fmtBytes(storageUsage.limitBytes)}
+            {fmtBytes(storageUsage?.totalBytes || 0)} of {fmtBytes(storageUsage?.limitBytes || 0)}
           </p>
         </div>
       </div>
